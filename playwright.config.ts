@@ -87,14 +87,20 @@ import { defineConfig, devices } from '@playwright/test';
 
 const config = ({
   testDir: './tests',
-  timeout: 30000, // 30 seconds per test
+  timeout: 30000, // 30 seconds per test. If test exceeds this time, it will fail.
   expect: {
     timeout: 2000, // 2 seconds for expect assertions
   },
   reporter: 'html',
   use: {
+    // actionTimeout: 10000, // 10 seconds for each action
+    // navigationTimeout: 10000, // 10 seconds for navigation actions
     browserName: 'chromium',
-    headless: true,
+    headless: false,
+    screenshot: 'on',
+    // trace: 'on',
+    trace: 'retain-on-failure'
+    
     // ignoreHTTPSErrors: false,
   },
 
