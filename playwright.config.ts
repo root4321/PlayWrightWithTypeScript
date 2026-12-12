@@ -96,7 +96,7 @@ const config = ({
     // actionTimeout: 10000, // 10 seconds for each action
     // navigationTimeout: 10000, // 10 seconds for navigation actions
     browserName: 'chromium',
-    headless: false,
+    headless: true,
     screenshot: 'on',
     // trace: 'on',
     trace: 'retain-on-failure'
