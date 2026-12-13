@@ -10,5 +10,5 @@
     "resolveJsonModule": true,
     "ignoreDeprecations": "6.0"
   },
-  "include": ["src/**/*.ts", "playwright.config.ts", "tests/**/*.ts"]
+  "include": ["src/**/*.ts", "playwright.config.ts", "tests/**/*.ts", "utils/fixtures.ts"]
 }
