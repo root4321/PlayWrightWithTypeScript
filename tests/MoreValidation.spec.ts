@@ -14,7 +14,7 @@ test('More validation test', async ({ page }) => {
     await page.locator('text=Reload').click();
 });
 
-test.only('More validation test-2', async ({ page }) => {
+test('More validation test-2', async ({ page }) => {
     await page.goto('https://rahulshettyacademy.com/AutomationPractice/');
     const framepage = page.frameLocator('#courses-iframe');
     console.log(await framepage.locator('li a[href="lifetime-access"]:visible').textContent());
