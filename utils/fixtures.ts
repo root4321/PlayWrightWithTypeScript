@@ -66,16 +66,11 @@ export const customtest = base.extend<{
             const orderID = orderResponseJson.orders[0];
             await use({ token, orderID });
             await apiContext.dispose();
-
         },
-
         testDataForOrder: {
-
             productName: 'ADIDAS ORIGINAL',
             userEmail: 'vinittyagi09@hotmail.com',
             userPassword: 'passpasswordword'
-
-
         }
 
     }

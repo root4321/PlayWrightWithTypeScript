@@ -28,7 +28,8 @@ test('Playwright Test level wait', async ({ page }) => {
     await page.getByRole('button', { name: 'Submit' }).click();
     await page.getByText('Success! The Form has been submitted successfully!.').isVisible();
     await expect (page.getByText('Success! The Form has been submitted successfully!.')).toBeVisible({timeout: 8000});
-    await slowexpect(page.locator(".my-4").first()).toHaveText("Shop");
+    //await slowexpect(page.locator(".my-4").first()).toHaveText("Shop");
+    await slowexpect(page.getByRole('link', { name: 'Shop' })).toHaveText('Shop');
     await page.getByRole('link', { name: 'Shop' }).click({timeout: 20000});
     await page.locator('app-card').filter({ hasText: 'Nokia Edge' }).getByRole('button').click();
 

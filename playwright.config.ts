@@ -92,15 +92,16 @@ const config = ({
     timeout: 2000, // 2 seconds for expect assertions
   },
   reporter: 'html',
+  fullyParallel: false,
+  workers: 1,
   use: {
     // actionTimeout: 10000, // 10 seconds for each action
     // navigationTimeout: 10000, // 10 seconds for navigation actions
     browserName: 'chromium',
-    headless: false,
+    headless: true,
     screenshot: 'on',
     // trace: 'on',
     trace: 'retain-on-failure'
-
     // ignoreHTTPSErrors: false,
   },
 
