@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import POManager from '../pageobjects/POManager';
 import testData from '../utils/testdata/ClientAppPO.json';
-
+import { customtest } from '../utils/testdata/test-base';
 
 for (const data of testData) {
   test(`Page context playwright Test - ${data.productName}`, async ({ page }) => {
@@ -38,3 +38,16 @@ for (const data of testData) {
     expect(orderId.includes(orderDetailsId)).toBeTruthy();
   });
 };
+
+customtest('Client App login', async ({ page, testDataForOrder }) => {
+  const poManager = new POManager(page);
+  const loginPage = poManager.getLoginPage();
+  await loginPage.launchURL();
+  await loginPage.login(
+    testDataForOrder.username,
+    testDataForOrder.password
+  );
+  const dashboardPage = poManager.getDashboardPage();
+  await dashboardPage.searchAndAddToCart(testDataForOrder.productName);
+  await dashboardPage.goToCart();
+});
