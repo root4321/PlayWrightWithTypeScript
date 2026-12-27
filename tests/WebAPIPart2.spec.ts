@@ -17,7 +17,7 @@ test.beforeAll(async ({ browser }) => {
 });
 
 
-test('Page context playwright Test-4', async () => {
+test('@APITest Page context playwright Test-4', async () => {
     // playwright code
     const page = await webContext.newPage();
     await page.goto('https://rahulshettyacademy.com/client');

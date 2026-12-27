@@ -4,7 +4,7 @@ import testData from '../utils/testdata/ClientAppPO.json';
 import { customtest } from '../utils/testdata/test-base';
 
 for (const data of testData) {
-  test(`Page context playwright Test - ${data.productName}`, async ({ page }) => {
+  test(`@WebTest Page context playwright Test - ${data.productName}`, async ({ page }) => {
     const username = data.username;
     const password = data.password;
     const productName = data.productName;

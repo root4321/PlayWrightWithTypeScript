@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('More validation test', async ({ page }) => {
+
+// test.describe.configure({ mode: 'parallel' });
+test('@WebTest More validation test', async ({ page }) => {
     await page.goto('https://rahulshettyacademy.com/angularpractice/');
     await page.goto('https://google.com');
     await page.goBack();
