@@ -18,5 +18,22 @@ test('More validation test-2', async ({ page }) => {
     await page.goto('https://rahulshettyacademy.com/AutomationPractice/');
     const framepage = page.frameLocator('#courses-iframe');
     console.log(await framepage.locator('li a[href="lifetime-access"]:visible').textContent());
-    await framepage.locator('li a[href="lifetime-access"]:visible' ).click();
+    await framepage.locator('li a[href="lifetime-access"]:visible').click();
+});
+
+test('Screen shot and Visual Validation Test', async ({ page }) => {
+    await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+    await expect(page.locator("#displayed-text")).toBeVisible();
+
+    await page.locator("#displayed-text").screenshot({
+        path: "Screenshots/partialScreenshot.png",
+    });
+    await page.locator("#hide-textbox").click();
+    await page.screenshot({ path: "Screenshots/screenshot.png" });
+    await expect(page.locator("#displayed-text")).toBeHidden();
+});
+
+test('Visual testing', async ({ page }) => {
+    await page.goto("https://www.google.com/");
+    expect(await page.screenshot()).toMatchSnapshot("landing.png");
 });

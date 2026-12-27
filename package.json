@@ -20,11 +20,14 @@
   },
   "homepage": "https://github.com/root4321/PlayWrightWithTypeScript#readme",
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0",
+    "@cucumber/cucumber": "^7.3.2",
     "@playwright/test": "^1.64.0",
     "@types/node": "^26.6.5",
     "cross-env": "^10.1.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "exceljs": "^1.7.0"
   }
 }
