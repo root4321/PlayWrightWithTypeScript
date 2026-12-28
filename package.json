@@ -1,0 +1,24 @@
+{
+  "name": "playwrightwithtypescript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/root4321/PlayWrightWithTypeScript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/root4321/PlayWrightWithTypeScript/issues"
+  },
+  "homepage": "https://github.com/root4321/PlayWrightWithTypeScript#readme",
+  "devDependencies": {
+    "@playwright/cli": "^0.1.27",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}

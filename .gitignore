@@ -9,3 +9,5 @@ node_modules/
 /Screenshots/
 /allure-report/
 /allure-results/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
