@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('Page context playwright Test', async ({ page }) => {
+test('Page context playwright Test', async ({ page }) => {
   // playwright code
   const username = page.locator('#userEmail');
   const password = page.locator('#userPassword');

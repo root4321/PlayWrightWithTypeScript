@@ -51,7 +51,7 @@ test('UI Control Test', async ({ page }) => {
   await page.locator('input#terms').uncheck();
   expect(await page.locator('input#terms').isChecked()).toBeFalsy();
   await expect(documentLink).toHaveAttribute("class", "blinkingText");
-  await page.pause(); 
+  //await page.pause(); 
 });
 
 test("Handle Child Windows", async ({ browser }) => {
@@ -70,9 +70,9 @@ test("Handle Child Windows", async ({ browser }) => {
   console.log(documentText);
   const domain = documentText?.split("@")[1]?.split(" ")[0] ?? '';
   console.log(domain);
-  await page.pause();
+  //await page.pause();
   await username.fill(domain ?? '');
-  await page.pause();
+  //await page.pause();
   console.log(await username.textContent());
   console.log(await username.inputValue());
 });

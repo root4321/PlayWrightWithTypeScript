@@ -9,6 +9,9 @@ This repository contains a robust automation framework using **Playwright with T
 ```
 ├── features/
 │   └── login.feature              # Gherkin feature file with positive & negative scenarios
+├── pageobjects/                   # Playwright client-app page objects and POManager
+├── tests/
+│   └── ClientAppPO.spec.ts        # Client-app checkout and order-history flow
 ├── src/
 │   ├── pages/
 │   │   ├── LoginPage.ts           # Page Object for Rahul Shetty Client Login page
