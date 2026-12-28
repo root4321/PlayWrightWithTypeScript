@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 
-class CartPage {
+export class CartPage {
   private readonly cartItems: Locator;
   private readonly checkoutButton: Locator;
   private readonly page: Page;
@@ -21,4 +21,4 @@ class CartPage {
   }
 }
 
-export default CartPage;
+// export default CartPage;
