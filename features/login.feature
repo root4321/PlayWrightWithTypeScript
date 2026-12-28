@@ -1,6 +1,5 @@
 @login
 Feature: Login functionality on Rahul Shetty Academy Client Portal
-
   As a user of the Rahul Shetty Academy Client Portal
   I want to verify login functionality
   So that valid users can access their account and invalid attempts are blocked
