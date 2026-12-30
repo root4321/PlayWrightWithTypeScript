@@ -12,6 +12,7 @@ Before(async function () {
 
 After(async function () {
     console.log("Closing browser...");
+    await this.page.screenshot({ path: `Screenshots/after-scenario-${Date.now()}.png`});
     await this.page.context().browser().close();
 });
 
@@ -27,42 +28,42 @@ AfterStep(async function ({ result }) {
     }
 });
 
-Before({ tags: "@foo" }, async function () {
-    console.log("Before hook for @foo...");
-    const browser = await chromium.launch({ headless: false });
-    const context = await browser.newContext();
-    this.page = await context.newPage();
-    this.poManager = new POManager(this.page);
-});
+// Before({ tags: "@foo" }, async function () {
+//     console.log("Before hook for @foo...");
+//     const browser = await chromium.launch({ headless: false });
+//     const context = await browser.newContext();
+//     this.page = await context.newPage();
+//     this.poManager = new POManager(this.page);
+// });
 
-Before({ tags: "@bar" }, async function () {
-    console.log("Before hook for @bar...");
-    const browser = await chromium.launch({ headless: false });
-    const context = await browser.newContext();
-    this.page = await context.newPage();
-    this.poManager = new POManager(this.page);
-});
+// Before({ tags: "@bar" }, async function () {
+//     console.log("Before hook for @bar...");
+//     const browser = await chromium.launch({ headless: false });
+//     const context = await browser.newContext();
+//     this.page = await context.newPage();
+//     this.poManager = new POManager(this.page);
+// });
 
-Before({ tags: "@foo or @bar" }, async function () {
-    console.log("Before hook for @foo or @bar...");
-    const browser = await chromium.launch({ headless: false });
-    const context = await browser.newContext();
-    this.page = await context.newPage();
-    this.poManager = new POManager(this.page);
-});
+// Before({ tags: "@foo or @bar" }, async function () {
+//     console.log("Before hook for @foo or @bar...");
+//     const browser = await chromium.launch({ headless: false });
+//     const context = await browser.newContext();
+//     this.page = await context.newPage();
+//     this.poManager = new POManager(this.page);
+// });
 
-Before({ tags: "@foo and @bar" }, async function () {
-    console.log("Before hook for @foo and @bar...");
-    const browser = await chromium.launch({ headless: false });
-    const context = await browser.newContext();
-    this.page = await context.newPage();
-    this.poManager = new POManager(this.page);
-});
+// Before({ tags: "@foo and @bar" }, async function () {
+//     console.log("Before hook for @foo and @bar...");
+//     const browser = await chromium.launch({ headless: false });
+//     const context = await browser.newContext();
+//     this.page = await context.newPage();
+//     this.poManager = new POManager(this.page);
+// });
 
-BeforeAll(async function () {
-    console.log("Before all hooks");
-});
+// BeforeAll(async function () {
+//     console.log("Before all hooks");
+// });
 
-AfterAll(async function () {
-    console.log("After all hooks");
-});     
+// AfterAll(async function () {
+//     console.log("After all hooks");
+// });     

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "playwright test",
     "test:cucumber": "cucumber-js",
+    "cucumberRegression": "cucumber-js --tags '@Regression' --retry 1 --exit --format html:cucumber-report.html",
     "regression": "npx playwright test",
     "webTests": "npx playwright test --grep @WebTest",
     "APITests": "npx playwright test --grep @APITest",
