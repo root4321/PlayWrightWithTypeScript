@@ -9,3 +9,5 @@ node_modules/
 /Screenshots/
 /allure-report/
 /allure-results/
+/.DS_Store
+/cucumber-report.html

@@ -1,6 +1,6 @@
 import LoginPage from './LoginPage';
 import DashboardPage from './DashboardPage';
-import CartPage from './CartPage';
+import { CartPage } from './CartPage';
 import OrdersReviewPage from './OrdersReviewPage';
 import OrdersHistoryPage from './OrdersHistoryPage';
 
