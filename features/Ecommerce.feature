@@ -1,4 +1,4 @@
-Feature: Placing an order on the Ecommerce application
+Feature: Placing an order on the Ecommerce application-1
   @Regression @Sanity @foo
   Scenario: Placing the Order-1
     Given a login to Ecommerce application with "vinittyagi09@hotmail.com" and "passpasswordword"

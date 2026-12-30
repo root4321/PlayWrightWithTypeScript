@@ -14,25 +14,11 @@ on:
         description: 'Cucumber tag to run'
         required: true
         type: choice
-        default: '@smoke'
+        default: '@Sanity'
         options:
-          - '@smoke'
-          - '@regression'
-          - '@positive'
-          - '@negative'
-          - '@login'
-          - '@sanity'
+          - '@Regression'
+          - '@Sanity'
           - 'all'
-      browser:
-        description: 'Browser to run the tests in'
-        required: true
-        type: choice
-        default: 'chromium'
-        options:
-          - chromium
-          - chrome
-          - firefox
-          - webkit
       custom_tags:
         description: 'Optional custom tag expression, overrides the selection above (e.g. "@smoke and not @negative")'
         required: false
@@ -42,34 +28,31 @@ jobs:
   cucumber:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      SELECTED_BRANCH: ${{ inputs.branch }}
+      SELECTED_TAGS: ${{ inputs.custom_tags != '' && inputs.custom_tags || inputs.tags }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
       - name: Show run configuration
-        run: echo "Branch=${{ inputs.branch }} Browser=${{ inputs.browser }} Tags=${{ inputs.custom_tags != '' && inputs.custom_tags || inputs.tags }}"
+        run: printf 'Branch=%s Browser=chromium Tags=%s\n' "$SELECTED_BRANCH" "$SELECTED_TAGS"
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Install Playwright browsers
-        run: |
-          if [ "${{ inputs.browser }}" = "chrome" ]; then
-            npx playwright install --with-deps chrome
-          else
-            npx playwright install --with-deps ${{ inputs.browser }}
-          fi
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
       - name: Run Cucumber tests
-        env:
-          BROWSER: ${{ inputs.browser }}
-          SELECTED_TAGS: ${{ inputs.custom_tags != '' && inputs.custom_tags || inputs.tags }}
         run: |
+          mkdir -p Screenshots test-results
+          args=(--exit --format progress --format html:test-results/cucumber-report.html)
           if [ "$SELECTED_TAGS" = "all" ]; then
-            npx cucumber-js
+            xvfb-run -a npx cucumber-js "${args[@]}"
           else
-            npx cucumber-js --tags "$SELECTED_TAGS"
+            xvfb-run -a npx cucumber-js "${args[@]}" --tags "$SELECTED_TAGS"
           fi
       - name: Upload Cucumber report
         if: ${{ !cancelled() }}

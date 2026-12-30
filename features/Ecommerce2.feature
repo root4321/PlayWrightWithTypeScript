@@ -1,4 +1,4 @@
-Feature: Placing an order on the Ecommerce application
+Feature: Placing an order on the Ecommerce application-2
   
   @Regression @bar
   Scenario: Placing the Order -3

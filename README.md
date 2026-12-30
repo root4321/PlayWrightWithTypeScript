@@ -40,8 +40,8 @@ This repository contains a robust automation framework using **Playwright with T
 ```bash
 npm run test:cucumber
 ```
-Locally the browser launches maximized in headed mode; on CI (`CI=true`) it runs headless. This is
-controlled globally in `src/test/hooks/browserConfig.ts`.
+Cucumber launches Chromium in headed mode via `src/test/hooks/BrowserHooks.ts`. On GitHub Actions,
+the workflow uses a virtual display so the headed browser can run without a visible desktop.
 
 ### Run on GitHub Actions
 The **Cucumber Tests** workflow (`.github/workflows/cucumber.yml`) runs manually only, never on push
@@ -68,7 +68,7 @@ npx cucumber-js features/login.feature:16
 ---
 
 ## 📊 Reports
-After test execution, a rich HTML report is automatically generated at:
+The GitHub Actions workflow generates an HTML report at:
 ```
 test-results/cucumber-report.html
 ```
