@@ -23,12 +23,30 @@ on:
         description: 'Optional custom tag expression, overrides the selection above (e.g. "@smoke and not @negative")'
         required: false
         type: string
+      browser:
+        description: 'Browser to run the scenarios in'
+        required: true
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - 'chrome'
+          - 'edge'
+          - 'firefox'
 
 jobs:
   cucumber:
+    name: cucumber (${{ matrix.browser }})
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # The scenarios share one shop account (and its cart), so run one browser at a time.
+      max-parallel: 1
+      matrix:
+        browser: ${{ fromJSON(inputs.browser == 'all' && '["chrome","edge","firefox"]' || format('["{0}"]', inputs.browser)) }}
     env:
+      BROWSER: ${{ matrix.browser }}
       SELECTED_BRANCH: ${{ inputs.branch }}
       SELECTED_TAGS: ${{ inputs.custom_tags != '' && inputs.custom_tags || inputs.tags }}
     steps:
@@ -36,28 +54,28 @@ jobs:
         with:
           ref: ${{ inputs.branch }}
       - name: Show run configuration
-        run: printf 'Branch=%s Browser=chromium Tags=%s\n' "$SELECTED_BRANCH" "$SELECTED_TAGS"
+        run: printf 'Branch=%s Browser=%s Tags=%s\n' "$SELECTED_BRANCH" "$BROWSER" "$SELECTED_TAGS"
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Install Chromium and system dependencies
-        run: npx playwright install --with-deps chromium
-      - name: Run Cucumber tests
+      - name: Install browser and system dependencies
+        run: npx playwright install --with-deps "${BROWSER/#edge/msedge}"
+      - name: Run Cucumber tests (headless)
         run: |
           mkdir -p Screenshots test-results
           args=(--exit --format progress --format html:test-results/cucumber-report.html)
           if [ "$SELECTED_TAGS" = "all" ]; then
-            xvfb-run -a npx cucumber-js "${args[@]}"
+            npx cucumber-js "${args[@]}"
           else
-            xvfb-run -a npx cucumber-js "${args[@]}" --tags "$SELECTED_TAGS"
+            npx cucumber-js "${args[@]}" --tags "$SELECTED_TAGS"
           fi
       - name: Upload Cucumber report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-report
+          name: cucumber-report-${{ matrix.browser }}
           path: test-results/cucumber-report.html
           retention-days: 30

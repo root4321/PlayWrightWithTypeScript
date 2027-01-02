@@ -9,10 +9,27 @@ on:
         required: true
         type: string
         default: 'develop'
+      browser:
+        description: 'Browser to run the tests in'
+        required: true
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - 'chrome'
+          - 'firefox'
+          - 'webkit'
 jobs:
   test:
+    name: test (${{ matrix.browser }})
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # The tests share one shop account (and its cart), so run one browser at a time.
+      max-parallel: 1
+      matrix:
+        browser: ${{ fromJSON(inputs.browser == 'all' && '["chrome","firefox","webkit"]' || format('["{0}"]', inputs.browser)) }}
     steps:
     - uses: actions/checkout@v4
       with:
@@ -20,15 +37,17 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: lts/*
+        cache: npm
     - name: Install dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
+    - name: Install browser and system dependencies
+      run: npx playwright install --with-deps ${{ matrix.browser }}
+    - name: Run Playwright tests (headless)
+      # Visual baselines are committed for macOS only, so snapshot comparison is skipped on Linux.
+      run: npx playwright test --project=${{ matrix.browser }} --ignore-snapshots
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
-        name: playwright-report
+        name: playwright-report-${{ matrix.browser }}
         path: playwright-report/
         retention-days: 30
