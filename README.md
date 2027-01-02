@@ -93,8 +93,13 @@ npx cucumber-js features/login.feature:16
 ---
 
 ## 📊 Reports
-The HTML report embeds a screenshot under any failed step, and one at the end of every scenario
-(shown below its last step). Copies are also saved in `Screenshots/`.
+The HTML report embeds a screenshot under any failed step, and one at the end of every scenario.
+Each `Examples` row of a Scenario Outline is listed separately (`#1.1`, `#1.2`) with its own
+screenshot; if you don't see it, open **hooks** below the last step. Copies are also saved in
+`Screenshots/`.
+
+Cucumber 7's bundled report renderer showed only one screenshot per outline, so `package.json`
+overrides `@cucumber/html-formatter` with a newer version. Revisit this when upgrading Cucumber.
 
 `npm run test:cucumber` writes `cucumber-report.html`. The GitHub Actions workflow writes:
 ```

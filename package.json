@@ -36,6 +36,9 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
+  "overrides": {
+    "@cucumber/html-formatter": "25.0.1"
+  },
   "dependencies": {
     "exceljs": "^1.7.0"
   }
