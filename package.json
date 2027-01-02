@@ -6,8 +6,8 @@
   "scripts": {
     "test": "playwright test --project=chrome --project=webkit",
     "test:ui": "playwright test --ui --project=chrome --project=webkit",
-    "test:cucumber": "cucumber-js",
-    "test:cucumber:edge": "cross-env BROWSER=edge cucumber-js",
+    "test:cucumber": "cucumber-js --exit --format progress --format html:cucumber-report.html",
+    "test:cucumber:edge": "cross-env BROWSER=edge cucumber-js --exit --format progress --format html:cucumber-report.html",
     "cucumberRegression": "cucumber-js --tags '@Regression' --retry 1 --exit --format html:cucumber-report.html",
     "regression": "npx playwright test --project=chrome --project=webkit",
     "webTests": "npx playwright test --project=chrome --project=webkit --grep @WebTest",
@@ -35,6 +35,9 @@
     "cross-env": "^10.1.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@cucumber/html-formatter": "25.0.1"
   },
   "dependencies": {
     "exceljs": "^1.7.0"

@@ -93,11 +93,19 @@ npx cucumber-js features/login.feature:16
 ---
 
 ## 📊 Reports
-The GitHub Actions workflow generates an HTML report at:
+The HTML report embeds a screenshot under any failed step, and one at the end of every scenario.
+Each `Examples` row of a Scenario Outline is listed separately (`#1.1`, `#1.2`) with its own
+screenshot; if you don't see it, open **hooks** below the last step. Copies are also saved in
+`Screenshots/`.
+
+Cucumber 7's bundled report renderer showed only one screenshot per outline, so `package.json`
+overrides `@cucumber/html-formatter` with a newer version. Revisit this when upgrading Cucumber.
+
+`npm run test:cucumber` writes `cucumber-report.html`. The GitHub Actions workflow writes:
 ```
 test-results/cucumber-report.html
 ```
-Open it in any browser to inspect step-by-step results and screenshots if any step fails.
+Open it in any browser to inspect step-by-step results.
 
 
 ## Execution
@@ -110,3 +118,6 @@ npm run test:cucumber:edge -- --tags "@Sanity"      # Edge, one tag
 npm test                              # Chrome and WebKit, visible windows
 npm run test:ui                       # Chrome and WebKit in Playwright's interactive UI Mode
 npx playwright test --project=edge    # or chrome, firefox, webkit
+
+npm run test:cucumber -- --tags "@Sanity"
+npx playwright test --project=chrome
