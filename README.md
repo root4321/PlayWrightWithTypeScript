@@ -93,11 +93,14 @@ npx cucumber-js features/login.feature:16
 ---
 
 ## 📊 Reports
-The GitHub Actions workflow generates an HTML report at:
+The HTML report embeds a screenshot under any failed step, and one at the end of every scenario
+(shown below its last step). Copies are also saved in `Screenshots/`.
+
+`npm run test:cucumber` writes `cucumber-report.html`. The GitHub Actions workflow writes:
 ```
 test-results/cucumber-report.html
 ```
-Open it in any browser to inspect step-by-step results and screenshots if any step fails.
+Open it in any browser to inspect step-by-step results.
 
 
 ## Execution

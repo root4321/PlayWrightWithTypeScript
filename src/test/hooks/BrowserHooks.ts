@@ -32,8 +32,12 @@ Before(async function () {
 
 After(async function () {
     console.log("Closing browser...");
-    await this.page.screenshot({ path: `Screenshots/after-scenario-${Date.now()}.png`});
-    await this.page.context().browser().close();
+    try {
+        const screenshot = await this.page.screenshot({ path: `Screenshots/after-scenario-${Date.now()}.png` });
+        this.attach(screenshot, "image/png");
+    } finally {
+        await this.page.context().browser().close();
+    }
 });
 
 BeforeStep(async function () {
@@ -44,7 +48,8 @@ AfterStep(async function ({ result }) {
     console.log("After step...");
     if (result?.status === Status.FAILED) {
         console.log("Step failed!");
-        await this.page.screenshot({ path: `Screenshots/step-failed-${Date.now()}.png` });
+        const screenshot = await this.page.screenshot({ path: `Screenshots/step-failed-${Date.now()}.png` });
+        this.attach(screenshot, "image/png");
     }
 });
 
