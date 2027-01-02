@@ -85,9 +85,11 @@
 
 import { defineConfig, devices } from '@playwright/test';
 
-const config = ({
+const config = defineConfig({
   testDir: './tests',
-  timeout: 30000, // 30 seconds per test. If test exceeds this time, it will fail.
+  // CI runners are slower against the live site, so allow more time and one retry there.
+  timeout: process.env.CI ? 60_000 : 30_000,
+  retries: process.env.CI ? 1 : 0,
   expect: {
     timeout: 2000, // 2 seconds for expect assertions
   },
@@ -97,14 +99,21 @@ const config = ({
   use: {
     // actionTimeout: 10000, // 10 seconds for each action
     // navigationTimeout: 10000, // 10 seconds for navigation actions
-    browserName: 'chromium',
-    headless: true,
+    headless: !!process.env.CI, // visible browser locally, headless on GitHub Actions
     screenshot: 'on',
     // trace: 'on',
     trace: 'retain-on-failure'
     // ignoreHTTPSErrors: false,
   },
-
+  // Select with --project=<name>; without it, every browser here runs.
+  // The npm scripts (package.json) and the workflow choose which ones are used.
+  projects: [
+    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    { name: 'edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    // WebKit is the Safari engine; Playwright cannot drive the Safari app itself.
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
 });
 
 export default config;

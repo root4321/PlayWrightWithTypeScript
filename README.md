@@ -40,13 +40,38 @@ This repository contains a robust automation framework using **Playwright with T
 ```bash
 npm run test:cucumber
 ```
-Cucumber launches Chromium in headed mode via `src/test/hooks/BrowserHooks.ts`. On GitHub Actions,
-the workflow uses a virtual display so the headed browser can run without a visible desktop.
+Local runs open a visible browser; GitHub Actions (which sets `CI=true`) runs headless.
+
+Cucumber uses Google Chrome by default. `BROWSER` also accepts `edge`, `firefox` or `webkit`
+(the Safari engine; Playwright cannot drive the Safari app itself):
+```bash
+npm run test:cucumber                    # Chrome
+npm run test:cucumber:edge               # Edge
+BROWSER=firefox npm run test:cucumber
+BROWSER=webkit npm run test:cucumber
+```
+Browser definitions are in `src/test/hooks/BrowserHooks.ts`.
+
+### Playwright tests
+```bash
+npm test                                 # Chrome and WebKit
+npm run test:ui                          # same, in Playwright's interactive UI mode
+npx playwright test --project=edge       # one browser: chrome, edge, firefox or webkit
+```
+Browser definitions are the `projects` in `playwright.config.ts`. The local browser selection is in
+the `package.json` scripts. A bare `npx playwright test` runs all four.
 
 ### Run on GitHub Actions
-The **Cucumber Tests** workflow (`.github/workflows/cucumber.yml`) runs manually only, never on push
-or pull request. Go to **Actions → Cucumber Tests → Run workflow**, pick a tag (or `all`, or enter a
-custom tag expression), then download the `cucumber-report` artifact from the finished run.
+Both workflows run manually only, never on push or pull request. Go to **Actions**, choose the
+workflow, click **Run workflow**, then pick the branch and browser (`all` runs them one at a time).
+
+| Workflow | Browsers | Report artifact |
+|---|---|---|
+| **Playwright Tests** | chrome, firefox, webkit | `playwright-report-<browser>` |
+| **Cucumber Tests** | chrome, edge, firefox | `cucumber-report-<browser>` |
+
+The Cucumber workflow also takes a tag (or `all`, or a custom tag expression). The Playwright
+workflow skips visual snapshot comparison because only macOS baselines are committed.
 
 ### 2. Run by tag
 ```bash
@@ -73,3 +98,15 @@ The GitHub Actions workflow generates an HTML report at:
 test-results/cucumber-report.html
 ```
 Open it in any browser to inspect step-by-step results and screenshots if any step fails.
+
+
+## Execution
+npm run test:cucumber                               # Chrome (default)
+npm run test:cucumber:edge                          # Edge
+BROWSER=firefox npm run test:cucumber               # Firefox
+BROWSER=webkit npm run test:cucumber                # Safari engine
+npm run test:cucumber:edge -- --tags "@Sanity"      # Edge, one tag
+
+npm test                              # Chrome and WebKit, visible windows
+npm run test:ui                       # Chrome and WebKit in Playwright's interactive UI Mode
+npx playwright test --project=edge    # or chrome, firefox, webkit

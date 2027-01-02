@@ -1,9 +1,29 @@
-import { Before, After, BeforeStep, AfterStep, Status, BeforeAll, AfterAll } from "@cucumber/cucumber";
-import { chromium } from "@playwright/test";
+import { Before, After, BeforeStep, AfterStep, Status, BeforeAll, AfterAll, setDefaultTimeout } from "@cucumber/cucumber";
+import { chromium, firefox, webkit } from "@playwright/test";
 import POManager from "../../../pageobjects/POManager";
 
+// Cucumber's 5s default is too short for launching and driving some browsers on CI.
+setDefaultTimeout(60_000);
+
+const browsers = {
+    chrome: { type: chromium, channel: "chrome" },
+    edge: { type: chromium, channel: "msedge" },
+    firefox: { type: firefox, channel: undefined },
+    webkit: { type: webkit, channel: undefined }, // Safari engine
+};
+
+function launchBrowser() {
+    const name = process.env.BROWSER || "chrome";
+    if (!(name in browsers)) {
+        throw new Error(`Unknown BROWSER "${name}". Use one of: ${Object.keys(browsers).join(", ")}`);
+    }
+    const { type, channel } = browsers[name as keyof typeof browsers];
+    // Visible window locally; headless on CI (GitHub Actions sets CI=true).
+    return type.launch({ channel, headless: !!process.env.CI });
+}
+
 Before(async function () {
-    const browser = await chromium.launch({ headless: false });
+    const browser = await launchBrowser();
     const context = await browser.newContext();
     this.page = await context.newPage();
     this.poManager = new POManager(this.page);
