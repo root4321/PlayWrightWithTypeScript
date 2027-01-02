@@ -34,6 +34,33 @@ This repository contains a robust automation framework using **Playwright with T
 
 ---
 
+## First-time setup and execution
+
+1. Install Node.js and npm, then verify both are available:
+   ```bash
+   node --version
+   npm --version
+   ```
+2. Open a terminal in the cloned project folder (the folder containing `package.json`).
+3. Install the dependencies from the lockfile:
+   ```bash
+   npm ci
+   ```
+4. Install Google Chrome if it is not already installed. The `chrome` project uses the
+   installed Google Chrome browser.
+5. Run the Playwright tests in Chrome:
+   ```bash
+   npx playwright test --project=chrome
+   ```
+   Chrome opens visibly during local runs. The tests access external websites, so an
+   internet connection is required; some tests also depend on valid test accounts or data.
+6. To view the HTML report:
+   ```bash
+   npx playwright show-report
+   ```
+
+---
+
 ## 🚀 Running the Cucumber Tests
 
 ### 1. Run all scenarios
