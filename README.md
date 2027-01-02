@@ -118,3 +118,6 @@ npm run test:cucumber:edge -- --tags "@Sanity"      # Edge, one tag
 npm test                              # Chrome and WebKit, visible windows
 npm run test:ui                       # Chrome and WebKit in Playwright's interactive UI Mode
 npx playwright test --project=edge    # or chrome, firefox, webkit
+
+npm run test:cucumber -- --tags "@Sanity"
+npx playwright test --project=chrome
